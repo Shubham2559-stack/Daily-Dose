@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Private Streaming</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      background: #000;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .player-wrapper {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* Age Popup */
+    #agePopup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg,#000,#111,#000);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      z-index: 9999;
+      padding: 20px;
+    }
+
+    #agePopup h1 {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    #agePopup p {
+      color: #aaa;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      padding: 12px 25px;
+      margin: 8px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .enter {
+      background: #ff0033;
+      color: white;
+    }
+
+    .enter:hover {
+      background: #cc002a;
+    }
+
+    .exit {
+      background: #333;
+      color: white;
+    }
+
+    .exit:hover {
+      background: #555;
+    }
+
+    .fallback {
+      color: white;
+      text-align: center;
+      margin-top: 40px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Age Confirmation -->
+<div id="agePopup">
+  <h1>🔞 Age Restricted</h1>
+  <p>You must be 18 years or older to continue.</p>
+  <button class="btn enter" onclick="enterSite()">I am 18+</button>
+  <button class="btn exit" onclick="exitSite()">Exit</button>
+</div>
+
+<!-- Video Player -->
+<div class="player-wrapper" id="playerWrapper">
+  <iframe 
+    id="videoFrame"
+    src=""
+    allow="autoplay; fullscreen"
+    allowfullscreen>
+  </iframe>
+</div>
+
+<div class="fallback" id="fallbackMsg">
+  Video cannot be loaded. Please check hosting link.
+</div>
+
+<script>
+const videoURL = "https://luluvid.com/e/7gf2fxmyrxzt";
+
+function enterSite() {
+  document.getElementById("agePopup").style.display = "none";
+  document.getElementById("playerWrapper").style.display = "block";
+  document.body.style.overflow = "auto";
+
+  const frame = document.getElementById("videoFrame");
+  frame.src = videoURL + "?autoplay=1";
+
+  // Basic error fallback (timeout check)
+  setTimeout(() => {
+    if (!frame.contentWindow) {
+      document.getElementById("fallbackMsg").style.display = "block";
+    }
+  }, 5000);
+}
+
+function exitSite() {
+  window.location.href = "https://google.com";
+}
+</script>
+
+</body>
+</html>
